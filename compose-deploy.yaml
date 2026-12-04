@@ -1,0 +1,20 @@
+services:
+  catalog:
+    image: ghcr.io/paul-daly366/cicd1-catalog-service:lab8
+    ports:
+      - "8082:8082"
+    environment:
+      SPRING_DATASOURCE_URL: "jdbc:h2:file:/app/data/catalogdb"
+      SPRING_JPA_HIBERNATE_DDL_AUTO: update
+    volumes:
+      - catalog_data:/app/data
+
+  order:
+    image: ghcr.io/paul-daly366/cicd1-order-service:lab8
+    ports:
+      - "8083:8083"
+    environment:
+      CATALOG_SERVICE_URL: "http://catalog:8082"
+
+volumes:
+  catalog_data:
